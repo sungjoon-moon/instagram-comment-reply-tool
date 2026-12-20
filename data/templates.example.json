@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Location question (EN)",
+    "reply": "@{username} Sent you the details by DM! 🙂",
+    "dm": "Hi, thanks for your comment! 🙏\n\nThe place in the video is [PLACE NAME].\nFull story in the YouTube video 👉 [LINK]"
+  },
+  {
+    "name": "위치 문의 (KO)",
+    "reply": "@{username} DM으로 정보 보내드렸어요! 🙂",
+    "dm": "안녕하세요! 댓글 남겨 주셔서 감사해요 🙏\n\n영상 속 장소는 [장소 이름]이에요.\n자세한 이야기는 유튜브 본편에 있어요 👉 [링크]"
+  }
+]

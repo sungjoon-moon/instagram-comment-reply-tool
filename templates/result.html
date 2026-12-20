@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ T("result_h") }}</h1>
+{% set ok = results|selectattr('ok')|list|length %}
+<p class="sub">{{ T("result_summary", ok=ok, fail=results|length - ok) }}{% if DRY_RUN %}{{ T("result_dry_note") }}{% endif %}{% if MOCK %}{{ T("result_mock_note") }}{% endif %}</p>
+<p class="muted">{{ T("total_line", dm=stats.dm, reply=stats.reply, people=stats.people) }}</p>
+<div class="card">
+  <table>
+    <tr><th>{{ T("col_user") }}</th><th>{{ T("col_type") }}</th><th>{{ T("col_result") }}</th><th>{{ T("col_text") }}</th></tr>
+    {% for r in results %}
+    <tr>
+      <td>{{ r.username }}</td>
+      <td>{{ T('reply') if r.action=='reply' else T('dm') }}</td>
+      <td>{% if r.ok %}<span class="tag ok">{{ T('sent_dry') if r.dry_run else T('sent') }}</span>{% else %}<span class="tag no">{{ T("failed") }}</span><div class="muted">{{ r.error }}</div>{% endif %}</td>
+      <td class="muted" style="white-space:pre-wrap">{{ r.text }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="actions">
+  <a class="btn primary" href="{{ url_for('media_page', media_id=media_id) }}">{{ T("back_post") }}</a>
+  <a class="btn" href="/">{{ T("posts_list") }}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="/" class="muted">{{ T("back_posts") }}</a></p>
+<h1>{{ T("stats_h") }}</h1>
+<p class="sub">{{ T("stats_sub") }}</p>
+
+<div class="card">
+  <div style="display:flex;gap:28px;flex-wrap:wrap">
+    <div><div class="muted">{{ T("asked") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_comments", n=tot.asked) }}</div></div>
+    <div><div class="muted">{{ T("rate") }}</div><div style="font-size:26px;font-weight:800">{{ tot.rate }}%</div>
+      <div class="muted">{{ T("answered_n", n=tot.answered) }}</div></div>
+    <div><div class="muted">{{ T("tool_share") }}</div><div style="font-size:26px;font-weight:800">{{ tot.share }}%</div>
+      <div class="muted">{{ T("n_comments", n=tot.tool) }}</div></div>
+    <div><div class="muted">{{ T("left") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_comments", n=tot.left) }}</div></div>
+    <div><div class="muted">{{ T("wait") }}</div><div style="font-size:26px;font-weight:800">{{ tot.wait_med }}</div>
+      <div class="muted">{{ T("wait_sub") }}</div></div>
+  </div>
+  <p class="muted" style="margin-top:10px">{{ T("cumulative", dm=stats.dm, reply=stats.reply, people=stats.people, fails=stats.fails) }}</p>
+</div>
+
+<div class="card">
+  <table>
+    <tr>
+      <th>{{ T("col_content") }}</th><th>{{ T("asked") }}</th><th>{{ T("col_rate") }}</th><th>{{ T("col_tool") }}</th><th>{{ T("col_hand") }}</th>
+      <th>{{ T("col_left") }}</th><th>{{ T("dm") }}</th><th>{{ T("reply") }}</th><th>{{ T("col_people") }}</th><th>{{ T("col_wait") }}</th>
+    </tr>
+    {% for r in rows %}
+    {% if r.error %}
+    <tr><td colspan="10"><span class="tag no">{{ T("load_failed") }}</span> {{ r.title }} <span class="muted">{{ r.error }}</span></td></tr>
+    {% else %}
+    <tr>
+      <td><a href="{{ url_for('media_page', media_id=r.id) }}"><strong>{{ r.title }}</strong></a>
+        <div class="muted">{{ T("posted", time=r.posted|localtime) }}</div></td>
+      <td>{{ r.asked }}</td>
+      <td><strong>{{ r.rate }}%</strong></td>
+      <td>{{ r.tool }}</td>
+      <td>{{ r.by_hand }}</td>
+      <td>{{ r.left }}</td>
+      <td>{{ r.dm }}</td>
+      <td>{{ r.reply }}</td>
+      <td>{{ r.people }}</td>
+      <td>{{ r.wait_med }}</td>
+    </tr>
+    {% endif %}
+    {% else %}
+    <tr><td colspan="10" class="muted">{{ T("no_stats_rows") }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<details class="card"><summary><strong>{{ T("help_h") }}</strong></summary>
+  <ul class="muted">
+    <li>{{ T("help_asked")|safe }}</li>
+    <li>{{ T("help_rate")|safe }}</li>
+    <li>{{ T("help_tool")|safe }}</li>
+    <li>{{ T("help_wait")|safe }}</li>
+    <li>{{ T("help_limit") }}</li>
+  </ul>
+</details>
+{% endblock %}

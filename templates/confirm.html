@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ T("confirm_h") }}</h1>
+<p class="sub">
+  {{ T("confirm_summary", n=targets|length, dm=n_dm, reply=n_reply)|safe }}
+  {% if DRY_RUN %}<br><span class="tag">{{ T("confirm_dry") }}</span>{% endif %}
+</p>
+
+<div class="card">
+  <table>
+    <tr><th>{{ T("col_user") }}</th><th>{{ T("col_orig") }}</th><th>{{ T("col_dm1") }}</th><th>{{ T("col_reply2") }}</th></tr>
+    {% for t in targets %}
+    <tr>
+      <td>{{ t.username }}</td>
+      <td class="muted">{{ t.text }}</td>
+      <td>{% if t.dm %}<div class="preview">{{ t.dm_text }}</div>
+          {% elif t.dm_skip %}<span class="tag no">{{ T("dm_cannot") }}</span>
+          {% else %}<span class="tag">{{ T("not_sent") }}</span>{% endif %}</td>
+      <td>{% if t.reply %}<div class="preview">{{ t.reply_text }}</div>{% elif t.dm_skip %}<span class="tag no">{{ T("reply_skipped") }}</span>{% else %}<span class="tag">{{ T("not_sent") }}</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<form method="post" action="{{ url_for('send', plan_id=plan_id) }}" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').innerText='{{ T("sending") }}'">
+  <div class="actions">
+    <a class="btn" href="{{ url_for('media_page', media_id=media_id) }}">{{ T("back_pick") }}</a>
+    <button class="btn {{ 'primary' if DRY_RUN else 'danger' }}" type="submit">
+      {{ T('send_dry') if DRY_RUN else T('send_live') }}
+    </button>
+  </div>
+</form>
+{% endblock %}

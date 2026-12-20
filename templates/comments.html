@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a class="muted" href="/">{{ T("back_posts") }}</a></p>
+<h1>{{ media.caption|first_line }}</h1>
+<p class="sub">
+  {{ media.timestamp|localtime }} · <a href="{{ media.permalink }}" target="_blank">{{ T("view_on_ig") }}</a> ·
+  {% if show_all %}<a href="?">{{ T("hide_sent") }}</a>{% else %}<a href="?all=1">{{ T("show_sent") }}</a>{% endif %}
+</p>
+
+<form method="post" action="{{ url_for('confirm', media_id=media.id) }}">
+<div class="card">
+  <strong>{{ T("unanswered_h", n=rows|length) }}</strong>
+  {% if rows %}
+  <table style="margin-top:8px">
+    <tr>
+      <th style="width:32px"><input type="checkbox" onclick="document.querySelectorAll('.pick').forEach(c=>c.checked=this.checked)"></th>
+      <th>{{ T("col_user") }}</th><th>{{ T("col_comment") }}</th><th>{{ T("col_time") }}</th><th>{{ T("col_dm") }}</th>
+    </tr>
+    {% for c in rows %}
+    <tr>
+      <td><input class="pick" type="checkbox" name="comment_id" value="{{ c.id }}"></td>
+      <td><a href="https://www.instagram.com/{{ c.username }}/" target="_blank">{{ c.username }}</a></td>
+      <td>{{ c.text }}
+        {% for d in c.done %}<span class="tag ok">{{ T('tag_reply_sent') if d=='reply' else T('tag_dm_sent') }}</span>{% endfor %}
+      </td>
+      <td class="muted">{{ c.timestamp|localtime }}</td>
+      <td>
+        {% if c.dm_ok %}<span class="tag ok">{{ T("dm_ok") }}</span>
+        {% elif c.dm_expired %}<span class="tag no">{{ T("dm_expired") }}</span>
+        {% else %}<span class="tag">{{ T("dm_sent") }}</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">{{ T("all_answered") }}</p>
+  {% endif %}
+</div>
+
+{% if rows %}
+<div class="card">
+  <strong>{{ T("compose_h") }}</strong>
+  <p class="muted">{{ T("compose_help", max=MAX_PER_RUN) }}</p>
+
+  {% if templates %}
+  <div style="margin:8px 0 4px">
+    {% for t in templates %}
+      <button type="button" class="btn" style="padding:6px 12px;margin:0 6px 6px 0"
+        data-dm="{{ t.dm }}" data-reply="{{ t.reply }}"
+        onclick="document.getElementById('dm_text').value=this.dataset.dm;document.getElementById('reply_text').value=this.dataset.reply;">
+        {{ t.name }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <label class="row"><input type="checkbox" name="do_dm" value="1" checked> {{ T("do_dm_label") }}</label>
+  <textarea id="dm_text" name="dm_text" placeholder="{{ T("dm_placeholder") }}"></textarea>
+
+  <label class="row"><input type="checkbox" name="do_reply" value="1" checked> {{ T("do_reply_label") }}</label>
+  <textarea id="reply_text" name="reply_text" placeholder="{{ T("reply_placeholder") }}"></textarea>
+
+  <label class="row" style="font-weight:400">{{ T("save_tpl_label") }}</label>
+  <input type="text" name="save_template_name" placeholder="{{ T("save_tpl_ph") }}">
+
+  <div class="actions"><button class="btn primary" type="submit">{{ T("to_confirm") }}</button></div>
+</div>
+{% endif %}
+</form>
+
+{% if templates %}
+<div class="card">
+  <strong>{{ T("saved_tpls") }}</strong>
+  {% for t in templates %}
+  <form method="post" action="{{ url_for('template_delete') }}" style="display:flex;gap:8px;align-items:center;margin-top:8px">
+    <input type="hidden" name="name" value="{{ t.name }}"><input type="hidden" name="back" value="{{ request.full_path }}">
+    <span>{{ t.name }}</span> <button class="btn" style="padding:4px 10px" type="submit">{{ T("delete") }}</button>
+  </form>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

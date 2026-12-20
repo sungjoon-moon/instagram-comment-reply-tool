@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ T("pick_post_h") }}</h1>
+<p class="sub">{{ T("pick_post_sub") }}</p>
+{% if error %}<div class="err">{{ T("load_error", e=error) }}</div>{% endif %}
+
+<div class="card">
+  <div><strong>{{ T("total_h") }}</strong>{% if stats.first %} <span class="muted">{{ T("total_since", first=stats.first) }}</span>{% endif %}</div>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 4px">
+    <div><div class="muted">{{ T("dm") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_items", n=stats.dm) }}</div></div>
+    <div><div class="muted">{{ T("reply") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_items", n=stats.reply) }}</div></div>
+    <div><div class="muted">{{ T("people") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_people", n=stats.people) }}</div></div>
+    <div><div class="muted">{{ T("fails") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_items", n=stats.fails) }}</div></div>
+  </div>
+  {% if stats.by_media %}<p style="margin:8px 0 0"><a class="btn" style="padding:6px 12px" href="{{ url_for('stats_page') }}">{{ T("by_content_btn") }}</a></p>{% endif %}
+  {% if stats.by_day %}
+  <details style="margin-top:8px"><summary class="muted">{{ T("by_day") }}</summary>
+    <table>
+      <tr><th>{{ T("date") }}</th><th>{{ T("dm") }}</th><th>{{ T("reply") }}</th></tr>
+      {% for day, d in stats.by_day %}<tr><td>{{ day }}</td><td>{{ d.dm }}</td><td>{{ d.reply }}</td></tr>{% endfor %}
+    </table>
+  </details>
+  {% endif %}
+</div>
+
+<div class="card">
+  {% for m in media %}
+  <a class="media-row" href="{{ url_for('media_page', media_id=m.id) }}">
+    <div class="thumb" style="background-image:url('{{ m.thumbnail_url or m.media_url or '' }}')"></div>
+    <div style="flex:1">
+      <div><strong>{{ m.caption|first_line }}</strong></div>
+      <div class="muted">{{ T("post_meta", time=m.timestamp|localtime, n=m.comments_count or 0, type=m.media_type) }}
+        {%- set s = stats.by_media.get(m.id) %}{% if s %}{{ T("post_sent", dm=s.dm, reply=s.reply) }}{% endif %}</div>
+    </div>
+  </a>
+  {% else %}
+  <p class="muted">{{ T("no_posts") }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+data/sent_log.json
+data/templates.json
+.DS_Store
