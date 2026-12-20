@@ -3,7 +3,7 @@
 **[한국어 →](case-study.ko.md)** · **[Tool README →](../README.md)**
 
 > Written: 2026-12-20
-> Author: Sungjoon Moon (runs the YouTube / Instagram channel 'Taegukman', life in Thailand for Korean viewers)
+> Author: a YouTube / Instagram travel creator (account kept private)
 > Tools: Claude Code (Code tab in the Claude desktop app), Python, Flask, Meta Instagram API
 
 ---
@@ -19,8 +19,7 @@ and raised the post's answer rate to **66%**.
 
 ## 2. The problem
 
-- The Reel "A 5-star Phuket resort where Westerners stay for a month" on the Instagram account
-  **taegukman** got 50+ comments in a day, mostly "Where is this?" or "I'm curious".
+- A Reel introducing a travel spot got 50+ comments in a day, mostly "Where is this?" or "I'm curious".
 - For each one I had to (1) DM the place details and (2) reply "I sent you a DM" under the comment, by hand.
 - It was easy to lose track of who had been answered, and I kept copy-pasting the same text.
 
@@ -82,6 +81,7 @@ So this is **human-in-the-loop semi-automation**, not full automation.
 | 7. Feature check | Asked whether comments can be liked | Researched the docs: not possible with this login type; listed what it would take |
 | 8. Measuring | Asked for totals, per-post numbers, "meaningful numbers" | Added totals, by-day stats, per-post answer rate and response time |
 | 9. Open-sourcing | Asked to let others download it, with English | Removed account-specific values, added English/Korean screens and READMEs, MIT license, public repo |
+| 10. Ongoing results | Asked to keep the account anonymous but keep the numbers updated | Anonymized the case study, added `update_results.py` that writes anonymous totals |
 
 ## 6. Problems and fixes
 
@@ -109,7 +109,9 @@ So this is **human-in-the-loop semi-automation**, not full automation.
 
 ## 7. Results
 
-**Day one (2026-12-20, Reel "A 5-star Phuket resort where Westerners stay for a month")**
+**Day one (2026-12-20, one Reel about a place)**
+
+> The latest totals are kept up to date in [Usage results (results.md)](results.md). Below is the day-one snapshot.
 
 | Metric | Value |
 |---|---|
@@ -152,6 +154,6 @@ So this is **human-in-the-loop semi-automation**, not full automation.
 
 - [ ] Rotate the token periodically (it never expires)
 - [ ] Liking comments: the official API is for "Facebook Login + connected Facebook Page" only — revisit if a Page is connected
-- [ ] Answer the remaining 18 and measure again
+- [ ] Keep updating the numbers with `update_results.py`
 - [ ] Add tracking parameters to the YouTube link in DMs to measure DM → video traffic
 - [ ] Keyword filter ("where", "location"), multiple posts at once, unanswered-count alerts

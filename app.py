@@ -238,7 +238,14 @@ def _median(xs: list[float]) -> float | None:
 
 @app.get("/stats")
 def stats_page():
-    """콘텐츠(게시물)별 성과. 이 도구로 한 번이라도 보낸 게시물만 인스타에서 다시 불러와 계산."""
+    """콘텐츠(게시물)별 성과 화면."""
+    s, rows, tot = compute_stats()
+    return render_template("stats.html", rows=rows, tot=tot, stats=s)
+
+
+def compute_stats():
+    """콘텐츠(게시물)별 성과. 이 도구로 한 번이라도 보낸 게시물만 인스타에서 다시 불러와 계산.
+    Per-post results, recomputed from live Instagram comments. Also used by update_results.py."""
     s = store.stats()
     live = [e for e in store.log_entries() if e.get("ok") and not e.get("dry_run")]
     me = my_username()
@@ -273,6 +280,8 @@ def stats_page():
         all_waits += waits
         row = {
             "id": media_id,
+            "first_sent": min(first_sent.values()).isoformat() if first_sent else "",
+            "wait_min": _median(waits),
             "title": first_line(m.get("caption")),
             "posted": m.get("timestamp", ""),
             "asked": len(others),
@@ -293,8 +302,9 @@ def stats_page():
     rows.sort(key=lambda r: r.get("dm", 0), reverse=True)
     tot["rate"] = round(100 * tot["answered"] / tot["asked"]) if tot["asked"] else 0
     tot["share"] = round(100 * tot["tool"] / tot["answered"]) if tot["answered"] else 0
-    tot["wait_med"] = _fmt_minutes(_median(all_waits))
-    return render_template("stats.html", rows=rows, tot=tot, stats=s)
+    tot["wait_min"] = _median(all_waits)
+    tot["wait_med"] = _fmt_minutes(tot["wait_min"])
+    return s, rows, tot
 
 
 @app.post("/templates/delete")

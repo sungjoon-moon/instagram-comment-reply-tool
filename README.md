@@ -10,7 +10,7 @@ There is no automatic sending. Every send goes through: list → you tick people
 
 > Built by a creator for a real problem: a Reel got 50+ "Where is this?" comments in one day.
 > First day of use: 22 DMs + 22 replies to 21 people, 0 failures, answer rate up to 66%.
-> See the [case study](docs/case-study.md).
+> See the [case study](docs/case-study.md) and the [latest usage results](docs/results.md).
 
 ## Features
 
