@@ -6,3 +6,4 @@ __pycache__/
 data/sent_log.json
 data/templates.json
 .DS_Store
+data/hidden.json

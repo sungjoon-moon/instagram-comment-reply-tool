@@ -4,12 +4,14 @@
 <h1>{{ media.caption|first_line }}</h1>
 <p class="sub">
   {{ media.timestamp|localtime }} · <a href="{{ media.permalink }}" target="_blank">{{ T("view_on_ig") }}</a> ·
-  {% if show_all %}<a href="?">{{ T("hide_sent") }}</a>{% else %}<a href="?all=1">{{ T("show_sent") }}</a>{% endif %}
+  {% if show_hidden %}<a href="?">{{ T("back_to_list") }}</a>
+  {% else %}{% if show_all %}<a href="?">{{ T("hide_sent") }}</a>{% else %}<a href="?all=1">{{ T("show_sent") }}</a>{% endif %}
+  {%- if n_hidden %} · <a href="?hidden=1">{{ T("show_hidden", n=n_hidden) }}</a>{% endif %}{% endif %}
 </p>
 
 <form method="post" action="{{ url_for('confirm', media_id=media.id) }}">
 <div class="card">
-  <strong>{{ T("unanswered_h", n=rows|length) }}</strong>
+  <strong>{{ T("hidden_h", n=rows|length) if show_hidden else T("unanswered_h", n=rows|length) }}</strong>
   {% if rows %}
   <table style="margin-top:8px">
     <tr>
@@ -32,12 +34,20 @@
     </tr>
     {% endfor %}
   </table>
+  <div class="actions" style="margin-top:10px">
+    {% if show_hidden %}
+    <button class="btn" type="submit" formaction="{{ url_for('unhide_comments', media_id=media.id) }}">{{ T("unhide_btn") }}</button>
+    {% else %}
+    <button class="btn" type="submit" formaction="{{ url_for('hide_comments', media_id=media.id) }}">{{ T("hide_btn") }}</button>
+    <span class="muted">{{ T("hide_note") }}</span>
+    {% endif %}
+  </div>
   {% else %}
-  <p class="muted">{{ T("all_answered") }}</p>
+  <p class="muted">{{ T("no_hidden") if show_hidden else T("all_answered") }}</p>
   {% endif %}
 </div>
 
-{% if rows %}
+{% if rows and not show_hidden %}
 <div class="card">
   <strong>{{ T("compose_h") }}</strong>
   <p class="muted">{{ T("compose_help", max=MAX_PER_RUN) }}</p>

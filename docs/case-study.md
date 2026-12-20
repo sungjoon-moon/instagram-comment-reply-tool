@@ -34,6 +34,7 @@ and raised the post's answer rate to **66%**.
 | Private reply (DM) | Instagram's official Private Replies (comment under 7 days old, one per comment) |
 | Public reply | `{username}` is replaced with each person's username |
 | Safe order | DM first, reply only if the DM succeeded (so "I sent you a DM" is never false) |
+| Hide from list | Leave comments that need no answer out of the list and the numbers (Instagram unchanged) |
 | Templates | Saved messages (e.g. "Location question", "Full video") |
 | Send log | Never sends twice to the same comment |
 | Totals | DMs, replies, people answered, failures, and sends by day on the home screen |
@@ -81,6 +82,7 @@ So this is **human-in-the-loop semi-automation**, not full automation.
 | 7. Feature check | Asked whether comments can be liked | Researched the docs: not possible with this login type; listed what it would take |
 | 8. Measuring | Asked for totals, per-post numbers, "meaningful numbers" | Added totals, by-day stats, per-post answer rate and response time |
 | 9. Open-sourcing | Asked to let others download it, with English | Removed account-specific values, added English/Korean screens and READMEs, MIT license, public repo |
+| 11. Hide | Wanted to remove some comments from the list | Added hide / show again; hidden comments are left out of the answer rate |
 | 10. Ongoing results | Asked to keep the account anonymous but keep the numbers updated | Anonymized the case study, added `update_results.py` that writes anonymous totals |
 
 ## 6. Problems and fixes

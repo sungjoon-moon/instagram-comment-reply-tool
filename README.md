@@ -21,6 +21,7 @@ There is no automatic sending. Every send goes through: list → you tick people
 | Private reply (DM) | Instagram's official Private Replies (comment must be under 7 days old, one DM per comment) |
 | Public reply | Replies under the comment. `{username}` becomes each person's username |
 | Safe order | DM first, then reply only if the DM worked (so "I sent you a DM" is never false) |
+| Hide from list | Tick comments you don't need to answer (spam, chit-chat) → hide them from the list. Instagram isn't changed; undo any time |
 | Templates | Save messages you use often |
 | Results | Total DMs/replies/people/failures, by day, and **per post**: answer rate, handled by tool, still unanswered, median response time |
 | Safety | Dry run by default, max 30 people per run, 3 seconds between sends, never sends twice to the same comment |
@@ -115,6 +116,7 @@ store.py             send log, results, templates
 i18n.py              English / Korean screen text
 templates/           HTML screens
 data/templates.example.json   example message templates
+data/hidden.json     comments you hid (not committed)
 data/sent_log.json   your send log (created on first send, not committed)
 docs/                case study
 ```

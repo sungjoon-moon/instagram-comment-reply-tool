@@ -79,6 +79,7 @@ def index():
 @app.get("/media/<media_id>")
 def media_page(media_id):
     show_all = request.args.get("all") == "1"
+    show_hidden = request.args.get("hidden") == "1"
     try:
         media = client.get_media(media_id)
         comments = client.list_comments(media_id)
@@ -87,14 +88,19 @@ def media_page(media_id):
         return render_template("index.html", media=[], error=str(e))
 
     sent = store.sent_status()
-    rows = []
+    hidden = store.hidden()
+    rows, n_hidden = [], 0
     for c in comments:
         if (c.get("username") or "").lower() == me:
             continue  # 내가 쓴 댓글
         if any((r.get("username") or "").lower() == me for r in c.get("replies", [])):
             continue  # 이미 내가 대댓 단 댓글
+        is_hidden = c["id"] in hidden
+        n_hidden += is_hidden
+        if is_hidden != show_hidden:
+            continue  # 숨긴 댓글은 "숨긴 댓글" 보기에서만
         done = sent.get(c["id"], set())
-        if done and not show_all:
+        if done and not show_all and not show_hidden:
             continue
         rows.append(
             {
@@ -110,8 +116,27 @@ def media_page(media_id):
         media=media,
         rows=rows,
         show_all=show_all,
+        show_hidden=show_hidden,
+        n_hidden=n_hidden,
         templates=store.templates(),
     )
+
+
+@app.post("/media/<media_id>/hide")
+def hide_comments(media_id):
+    """체크한 댓글을 목록에서만 숨김 (인스타 댓글은 그대로). Hide from this list only."""
+    ids = request.form.getlist("comment_id")
+    if not ids:
+        return render_template("message.html", title=T("msg_check_h"), lines=[T("err_no_pick")],
+                               back=url_for("media_page", media_id=media_id))
+    store.hide(media_id, ids)
+    return redirect(url_for("media_page", media_id=media_id))
+
+
+@app.post("/media/<media_id>/unhide")
+def unhide_comments(media_id):
+    store.unhide(request.form.getlist("comment_id"))
+    return redirect(url_for("media_page", media_id=media_id, hidden=1))
 
 
 @app.post("/media/<media_id>/confirm")
@@ -250,7 +275,7 @@ def compute_stats():
     live = [e for e in store.log_entries() if e.get("ok") and not e.get("dry_run")]
     me = my_username()
     rows, all_waits = [], []
-    tot = {"asked": 0, "answered": 0, "tool": 0, "left": 0, "dm": 0, "reply": 0}
+    tot = {"asked": 0, "answered": 0, "tool": 0, "left": 0, "hidden": 0, "dm": 0, "reply": 0}
     for media_id in s["by_media"]:
         mine = [e for e in live if e.get("media_id") == media_id]
         try:
@@ -259,7 +284,9 @@ def compute_stats():
         except InstagramError as e:
             rows.append({"title": media_id, "error": str(e)})
             continue
-        others = [c for c in cs if (c.get("username") or "").lower() != me]
+        hidden = store.hidden()
+        n_hid = sum(1 for c in cs if c["id"] in hidden and (c.get("username") or "").lower() != me)
+        others = [c for c in cs if (c.get("username") or "").lower() != me and c["id"] not in hidden]
         other_ids = {c["id"] for c in others}
         ts_by_id = {c["id"]: c["timestamp"] for c in cs}
         replied = {c["id"] for c in others
@@ -290,6 +317,7 @@ def compute_stats():
             "tool": len(tool_ids & other_ids),
             "by_hand": len(replied - tool_ids),
             "left": len(other_ids - answered),
+            "hidden": n_hid,
             "dm": sum(1 for e in mine if e["action"] == "dm"),
             "reply": sum(1 for e in mine if e["action"] == "reply"),
             "people": len({(e.get("username") or "").lower() for e in mine}),

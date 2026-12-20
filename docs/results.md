@@ -18,6 +18,7 @@
 | Answer rate / 응답률 | **65%** (35) |
 | Answers done with the tool / 답한 것 중 도구로 처리 | 63% (22) |
 | Still unanswered / 남은 미답변 | 19 |
+| Hidden as not needing an answer / 답할 필요 없어 숨긴 댓글 | 0 |
 | Median response time (comment → sent) / 응답 시간 중앙값 | 5.0 h |
 
 ## By post / 게시물별
@@ -38,6 +39,8 @@
   **응답률**: 다른 사람 댓글 중 계정이 답한(인스타 앱 또는 이 도구) 비율.
 - **Tool / By hand**: answered with this tool / replied directly in the Instagram app.
   **도구 / 직접**: 이 도구로 답한 수 / 인스타 앱에서 직접 대댓 단 수.
+- **Hidden** comments (spam, chit-chat) are left out of comments, answer rate and unanswered.
+  **숨긴 댓글**(스팸·잡담)은 문의 댓글·응답률·미답변에서 빠져요.
 - DMs sent by hand in the app can't be seen by the API, so they are not counted.
   인스타 앱에서 DM만 직접 보낸 경우는 API로 알 수 없어서 빠져요.
 - Comment counts change as new comments arrive, so numbers can move between updates.

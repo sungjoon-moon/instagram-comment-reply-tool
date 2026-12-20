@@ -6,7 +6,8 @@
 
 <div class="card">
   <div style="display:flex;gap:28px;flex-wrap:wrap">
-    <div><div class="muted">{{ T("asked") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_comments", n=tot.asked) }}</div></div>
+    <div><div class="muted">{{ T("asked") }}</div><div style="font-size:26px;font-weight:800">{{ T("n_comments", n=tot.asked) }}</div>
+      {% if tot.hidden %}<div class="muted">{{ T("hidden_n", n=tot.hidden) }}</div>{% endif %}</div>
     <div><div class="muted">{{ T("rate") }}</div><div style="font-size:26px;font-weight:800">{{ tot.rate }}%</div>
       <div class="muted">{{ T("answered_n", n=tot.answered) }}</div></div>
     <div><div class="muted">{{ T("tool_share") }}</div><div style="font-size:26px;font-weight:800">{{ tot.share }}%</div>
@@ -54,6 +55,7 @@
     <li>{{ T("help_rate")|safe }}</li>
     <li>{{ T("help_tool")|safe }}</li>
     <li>{{ T("help_wait")|safe }}</li>
+    <li>{{ T("help_hidden")|safe }}</li>
     <li>{{ T("help_limit") }}</li>
   </ul>
 </details>

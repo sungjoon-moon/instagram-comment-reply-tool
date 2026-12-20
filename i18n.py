@@ -8,6 +8,15 @@ import os
 
 STRINGS: dict[str, dict[str, str]] = {
     "ko": {
+        "hide_btn": "선택한 댓글 목록에서 숨기기",
+        "hide_note": "숨겨도 인스타 댓글은 그대로예요. 이 목록과 성과 숫자에서만 빠져요.",
+        "show_hidden": "숨긴 댓글 보기 ({n})",
+        "back_to_list": "← 미답변 목록으로",
+        "hidden_h": "숨긴 댓글 {n}개",
+        "unhide_btn": "선택한 댓글 다시 보이기",
+        "no_hidden": "숨긴 댓글이 없어요.",
+        "hidden_n": "숨김 {n}개 제외",
+        "help_hidden": "<b>숨긴 댓글</b>: 답할 필요 없다고 숨긴 댓글은 문의 댓글·응답률·남은 미답변에서 빼요",
         "app_title": "인스타 댓글 답장 도구",
         "badge_mock": "가짜 데이터 모드",
         "badge_dry": "DRY_RUN · 실제로 안 보냄",
@@ -143,6 +152,15 @@ STRINGS: dict[str, dict[str, str]] = {
         "mock_not_found": "게시물을 찾을 수 없어요",
     },
     "en": {
+        "hide_btn": "Hide selected from this list",
+        "hide_note": "Hiding doesn't change Instagram. The comment only leaves this list and the results.",
+        "show_hidden": "Hidden comments ({n})",
+        "back_to_list": "← Back to unanswered",
+        "hidden_h": "{n} hidden comments",
+        "unhide_btn": "Show selected again",
+        "no_hidden": "No hidden comments.",
+        "hidden_n": "{n} hidden, not counted",
+        "help_hidden": "<b>Hidden</b>: comments you hid as not needing an answer are left out of comments, answer rate and unanswered",
         "app_title": "Instagram Comment Reply Tool",
         "badge_mock": "Demo data",
         "badge_dry": "DRY_RUN · nothing is sent",

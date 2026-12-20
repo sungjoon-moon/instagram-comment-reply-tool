@@ -10,6 +10,7 @@ DATA = Path(__file__).parent / "data"
 LOG = DATA / "sent_log.json"
 TEMPLATES = DATA / "templates.json"
 TEMPLATES_EXAMPLE = DATA / "templates.example.json"
+HIDDEN = DATA / "hidden.json"  # 목록에서 숨긴 댓글 (인스타에서는 그대로) / comments hidden from the list only
 
 
 def _load(path: Path, default):
@@ -108,3 +109,23 @@ def save_template(name: str, dm: str, reply: str) -> None:
 
 def delete_template(name: str) -> None:
     _save(TEMPLATES, [t for t in templates() if t["name"] != name])
+
+
+def hidden() -> dict[str, dict]:
+    """목록에서 숨긴 댓글 {comment_id: {"media_id", "at"}}. Instagram is not changed."""
+    return _load(HIDDEN, {})
+
+
+def hide(media_id: str, comment_ids: list[str]) -> None:
+    h = hidden()
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for cid in comment_ids:
+        h.setdefault(cid, {"media_id": media_id, "at": now})
+    _save(HIDDEN, h)
+
+
+def unhide(comment_ids: list[str]) -> None:
+    h = hidden()
+    for cid in comment_ids:
+        h.pop(cid, None)
+    _save(HIDDEN, h)
